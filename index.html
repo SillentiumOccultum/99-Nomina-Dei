@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Os 99 Nomes de Allah - Al-Asma al-Husna</title>
+    <meta name="description" content="Os 99 Nomes de Allah (Al-Asma al-Husna) - Uma apresentação completa dos mais belos nomes do Criador">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/ico" href="allahIco.png">
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Controles de Ação -->
+    <div class="action-bar">
+        <div class="container">
+            <div class="action-controls">
+                <input type="text" id="searchInput" class="search-box" placeholder="Buscar nos nomes...">
+                <div class="action-buttons">
+                    <button onclick="toggleAllCategories(true)" class="btn-action">
+                        <span class="btn-icon">▼</span> Expandir Tudo
+                    </button>
+                    <button onclick="toggleAllCategories(false)" class="btn-action">
+                        <span class="btn-icon">▲</span> Recolher Tudo
+                    </button>
+                    <button onclick="toggleDarkMode()" class="btn-action" id="themeToggle">
+                        <span class="btn-icon">🌙</span> Modo Escuro
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container main-container">
+        <!-- Cabeçalho -->
+        <div class="header">
+            <div class="header-ornament">✦</div>
+            <h1 class="arabic">ٱلْأَسْمَاءُ ٱلْحُسْنَىٰ</h1>
+            <h2>Os 99 Nomes de Allah</h2>
+            <p class="subtitle">Al-Asma al-Husna - Os Mais Belos Nomes</p>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-number">99</span>
+                    <span class="stat-label">Nomes</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">12</span>
+                    <span class="stat-label">Categorias</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="visibleCount">0</span>
+                    <span class="stat-label">Visíveis</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Categorias -->
+        <div class="categories">
+            <!-- Pares Complementares -->
+            <div class="category-card purple" data-category="pares">
+                <button class="category-header" onclick="toggleCategory(0)">
+                    <div class="category-title-wrapper">
+                        <span class="category-icon"></span>
+                        <h3>Pares Complementares - Atributos Opostos</h3>
+                    </div>
+                    <span class="icon">▼</span>
+                </button>
+                <div class="category-content">
+                    <div class="pair-item">
+                        <div class="pair-names">
+                            <span class="name-ar">الأول</span>
+                            <span class="name-trans">Al-Awwal</span>
+                            <span class="arrow">↔</span>
+                            <span class="name-ar">الآخر</span>
+                            <span class="name-trans">Al-Akhir</span>
+                        </div>
+                        <span class="description">O Primeiro / O Último</span>
+                    </div>
+                    <div class="pair-item">
+                        <div class="pair-names">
+                            <span class="name-ar">الظاهر</span>
+                            <span class="name-trans">Adh-Dhahir</span>
+                            <span class="arrow">↔</span>
+                            <span class="name-ar">الباطن</span>
+                            <span class="name-trans">Al-Batin</span>
+                        </div>
+                        <span class="description">O Manifesto / O Oculto</span>
+                    </div>
+                    <div class="pair-item">
+                        <div class="pair-names">
+                            <span class="name-ar">المعز</span>
+                            <span class="name-trans">Al-Mu'izz</span>
+                            <span class="arrow">↔</span>
+                            <span class="name-ar">المذل</span>
+                            <span class="name-trans">Al-Mudhill</span>
+                        </div>
+                        <span class="description">O que Honra / O que Humilha</span>
+                    </div>
+                    <div class="pair-item">
+                        <div class="pair-names">
+                            <span class="name-ar">القابض</span>
+                            <span class="name-trans">Al-Qabid</span>
+                            <span class="arrow">↔</span>
+                            <span class="name-ar">الباسط</span>
+                            <span class="name-trans">Al-Basit</span>
+                        </div>
+                        <span class="description">O que Retém / O que Expande</span>
+                    </div>
+                    <div class="pair-item">
+                        <div class="pair-names">
+                            <span class="name-ar">الخافض</span>
+                            <span class="name-trans">Al-Khafid</span>
+                            <span class="arrow">↔</span>
+                            <span class="name-ar">الرافع</span>
+                            <span class="name-trans">Ar-Rafi'</span>
+                        </div>
+                        <span class="description">O que Abaixa / O que Eleva</span>
+                    </div>
+                    <div class="pair-item">
+                        <div class="pair-names">
+                            <span class="name-ar">المعطي</span>
+                            <span class="name-trans">Al-Mu'ti</span>
+                            <span class="arrow">↔</span>
+                            <span class="name-ar">المانع</span>
+                            <span class="name-trans">Al-Mani'</span>
+                        </div>
+                        <span class="description">O Doador / O que Retém</span>
+                    </div>
+                    <div class="pair-item">
+                        <div class="pair-names">
+                            <span class="name-ar">النافع</span>
+                            <span class="name-trans">An-Nafi'</span>
+                            <span class="arrow">↔</span>
+                            <span class="name-ar">الضار</span>
+                            <span class="name-trans">Ad-Darr</span>
+                        </div>
+                        <span class="description">O Benfeitor / O Criador da Adversidade</span>
+                    </div>
+                    <div class="pair-item">
+                        <div class="pair-names">
+                            <span class="name-ar">المحيي</span>
+                            <span class="name-trans">Al-Muhyi</span>
+                            <span class="arrow">↔</span>
+                            <span class="name-ar">المميت</span>
+                            <span class="name-trans">Al-Mumit</span>
+                        </div>
+                        <span class="description">O que Dá Vida / O que Dá Morte</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Essência e Unicidade -->
+            <div class="category-card blue" data-category="essencia">
+                <button class="category-header" onclick="toggleCategory(1)">
+                    <div class="category-title-wrapper">
+                        <span class="category-icon"></span>
+                        <h3>Essência e Unicidade Divina</h3>
+                    </div>
+                    <span class="icon">▼</span>
+                </button>
+                <div class="category-content">
+                    <ul class="names-list">
+                        <li><span class="name-number">1</span> <span class="name-ar-inline">الله</span> Allah <span class="meaning">O Nome Supremo</span></li>
+                        <li><span class="name-number">2</span> <span class="name-ar-inline">الرحمن</span> Ar-Rahman <span class="meaning">O Compassivo</span></li>
+                        <li><span class="name-number">3</span> <span class="name-ar-inline">الرحيم</span> Ar-Rahim <span class="meaning">O Misericordioso</span></li>
+                        <li><span class="name-number">4</span> <span class="name-ar-inline">الملك</span> Al-Malik <span class="meaning">O Rei Soberano</span></li>
+                        <li><span class="name-number">5</span> <span class="name-ar-inline">القدوس</span> Al-Quddus <span class="meaning">O Santíssimo</span></li>
+                        <li><span class="name-number">6</span> <span class="name-ar-inline">السلام</span> As-Salam <span class="meaning">A Paz</span></li>
+                        <li><span class="name-number">7</span> <span class="name-ar-inline">المؤمن</span> Al-Mu'min <span class="meaning">O Fiel</span></li>
+                        <li><span class="name-number">8</span> <span class="name-ar-inline">المهيمن</span> Al-Muhaymin <span class="meaning">O Guardião</span></li>
+                        <li><span class="name-number">9</span> <span class="name-ar-inline">العزيز</span> Al-Aziz <span class="meaning">O Poderoso</span></li>
+                        <li><span class="name-number">10</span> <span class="name-ar-inline">الجبار</span> Al-Jabbar <span class="meaning">O Dominador</span></li>
+                        <li><span class="name-number">11</span> <span class="name-ar-inline">المتكبر</span> Al-Mutakabbir <span class="meaning">O Majestoso</span></li>
+                        <li><span class="name-number">85</span> <span class="name-ar-inline">الواحد</span> Al-Wahid <span class="meaning">O Único</span></li>
+                        <li><span class="name-number">86</span> <span class="name-ar-inline">الصمد</span> As-Samad <span class="meaning">O Eterno Absoluto</span></li>
+                        <li><span class="name-number">87</span> <span class="name-ar-inline">القادر</span> Al-Qadir <span class="meaning">O Capaz</span></li>
+                        <li><span class="name-number">88</span> <span class="name-ar-inline">المقتدر</span> Al-Muqtadir <span class="meaning">O Onipotente</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Criação e Domínio -->
+            <div class="category-card green" data-category="criacao">
+                <button class="category-header" onclick="toggleCategory(2)">
+                    <div class="category-title-wrapper">
+                        <span class="category-icon"></span>
+                        <h3>Atributos de Criação e Domínio</h3>
+                    </div>
+                    <span class="icon">▼</span>
+                </button>
+                <div class="category-content">
+                    <ul class="names-list">
+                        <li><span class="name-number">12</span> <span class="name-ar-inline">الخالق</span> Al-Khaliq <span class="meaning">O Criador</span></li>
+                        <li><span class="name-number">13</span> <span class="name-ar-inline">البارئ</span> Al-Bari' <span class="meaning">O Produtor</span></li>
+                        <li><span class="name-number">14</span> <span class="name-ar-inline">المصور</span> Al-Musawwir <span class="meaning">O Modelador</span></li>
+                        <li><span class="name-number">39</span> <span class="name-ar-inline">المبدئ</span> Al-Mubdi' <span class="meaning">O Originador</span></li>
+                        <li><span class="name-number">40</span> <span class="name-ar-inline">المعيد</span> Al-Mu'id <span class="meaning">O Restaurador</span></li>
+                        <li><span class="name-number">60</span> <span class="name-ar-inline">البديع</span> Al-Badi' <span class="meaning">O Inventor</span></li>
+                        <li><span class="name-number">61</span> <span class="name-ar-inline">الباقي</span> Al-Baqi <span class="meaning">O Eterno</span></li>
+                        <li><span class="name-number">77</span> <span class="name-ar-inline">الولي</span> Al-Wali <span class="meaning">O Protetor</span></li>
+                        <li><span class="name-number">78</span> <span class="name-ar-inline">المتعالي</span> Al-Muta'ali <span class="meaning">O Sublime</span></li>
+                        <li><span class="name-number">79</span> <span class="name-ar-inline">البر</span> Al-Barr <span class="meaning">O Benfeitor</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Perdão e Misericórdia -->
+            <div class="category-card pink" data-category="perdao">
+                <button class="category-header" onclick="toggleCategory(3)">
+                    <div class="category-title-wrapper">
+                        <span class="category-icon"></span>
+                        <h3>Atributos de Perdão e Misericórdia</h3>
+                    </div>
+                    <span class="icon">▼</span>
+                </button>
+                <div class="category-content">
+                    <ul class="names-list">
+                        <li><span class="name-number">15</span> <span class="name-ar-inline">الغفار</span> Al-Ghaffar <span class="meaning">O Perdoador</span></li>
+                        <li><span class="name-number">16</span> <span class="name-ar-inline">القهار</span> Al-Qahhar <span class="meaning">O Dominante</span></li>
+                        <li><span class="name-number">20</span> <span class="name-ar-inline">العفو</span> Al-'Afuww <span class="meaning">O Indulgente</span></li>
+                        <li><span class="name-number">34</span> <span class="name-ar-inline">الغفور</span> Al-Ghafur <span class="meaning">O Muito Perdoador</span></li>
+                        <li><span class="name-number">47</span> <span class="name-ar-inline">الحليم</span> Al-Halim <span class="meaning">O Clemente</span></li>
+                        <li><span class="name-number">80</span> <span class="name-ar-inline">التواب</span> At-Tawwab <span class="meaning">O que Aceita o Arrependimento</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Conhecimento e Sabedoria -->
+            <div class="category-card yellow" data-category="conhecimento">
+                <button class="category-header" onclick="toggleCategory(4)">
+                    <div class="category-title-wrapper">
+                        <span class="category-icon"></span>
+                        <h3>Atributos de Conhecimento e Sabedoria</h3>
+                    </div>
+                    <span class="icon">▼</span>
+                </button>
+                <div class="category-content">
+                    <ul class="names-list">
+                        <li><span class="name-number">19</span> <span class="name-ar-inline">العليم</span> Al-'Alim <span class="meaning">O Onisciente</span></li>
+                        <li><span class="name-number">31</span> <span class="name-ar-inline">الخبير</span> Al-Khabir <span class="meaning">O Conhecedor Íntimo</span></li>
+                        <li><span class="name-number">32</span> <span class="name-ar-inline">الحليم</span> Al-Halim <span class="meaning">O Tolerante</span></li>
+                        <li><span class="name-number">51</span> <span class="name-ar-inline">الحكيم</span> Al-Hakim <span class="meaning">O Sábio</span></li>
+                        <li><span class="name-number">64</span> <span class="name-ar-inline">العليم</span> Al-'Aleem <span class="meaning">O que Tudo Sabe</span></li>
+                        <li><span class="name-number">91</span> <span class="name-ar-inline">الهادي</span> Al-Hadi <span class="meaning">O Guia</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Provisão e Generosidade -->
+            <div class="category-card orange" data-category="provisao">
+                <button class="category-header" onclick="toggleCategory(5)">
+                    <div class="category-title-wrapper">
+                        <span class="category-icon"></span>
+                        <h3>Atributos de Provisão e Generosidade</h3>
+                    </div>
+                    <span class="icon">▼</span>
+                </button>
+                <div class="category-content">
+                    <ul class="names-list">
+                        <li><span class="name-number">17</span> <span class="name-ar-inline">الوهاب</span> Al-Wahhab <span class="meaning">O Doador de Tudo</span></li>
+                        <li><span class="name-number">18</span> <span class="name-ar-inline">الرزاق</span> Ar-Razzaq <span class="meaning">O Provedor</span></li>
+                        <li><span class="name-number">21</span> <span class="name-ar-inline">الفتاح</span> Al-Fattah <span class="meaning">O Abridor</span></li>
+                        <li><span class="name-number">35</span> <span class="name-ar-inline">الشكور</span> Ash-Shakur <span class="meaning">O Agradecido</span></li>
+                        <li><span class="name-number">48</span> <span class="name-ar-inline">الكريم</span> Al-Karim <span class="meaning">O Generoso</span></li>
+                        <li><span class="name-number">52</span> <span class="name-ar-inline">الودود</span> Al-Wadud <span class="meaning">O Amoroso</span></li>
+                        <li><span class="name-number">69</span> <span class="name-ar-inline">المغني</span> Al-Mughni <span class="meaning">O Enriquecedor</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Força e Proteção -->
+            <div class="category-card red" data-category="forca">
+                <button class="category-header" onclick="toggleCategory(6)">
+                    <div class="category-title-wrapper">
+                        <span class="category-icon"></span>
+                        <h3>Atributos de Força e Proteção</h3>
+                    </div>
+                    <span class="icon">▼</span>
+                </button>
+                <div class="category-content">
+                    <ul class="names-list">
+                        <li><span class="name-number">22</span> <span class="name-ar-inline">القوي</span> Al-Qawiyy <span class="meaning">O Fortíssimo</span></li>
+                        <li><span class="name-number">23</span> <span class="name-ar-inline">المتين</span> Al-Matin <span class="meaning">O Firme</span></li>
+                        <li><span class="name-number">49</span> <span class="name-ar-inline">العظيم</span> Al-'Azim <span class="meaning">O Magnífico</span></li>
+                        <li><span class="name-number">53</span> <span class="name-ar-inline">المجيد</span> Al-Majid <span class="meaning">O Glorioso</span></li>
+                        <li><span class="name-number">54</span> <span class="name-ar-inline">الباعث</span> Al-Ba'ith <span class="meaning">O Ressuscitador</span></li>
+                        <li><span class="name-number">66</span> <span class="name-ar-inline">المقدم</span> Al-Muqaddim <span class="meaning">O que Adianta</span></li>
+                        <li><span class="name-number">67</span> <span class="name-ar-inline">المؤخر</span> Al-Mu'akhkhir <span class="meaning">O que Atrasa</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Percepção -->
+            <div class="category-card indigo" data-category="percepcao">
+                <button class="category-header" onclick="toggleCategory(7)">
+                    <div class="category-title-wrapper">
+                        <span class="category-icon"></span>
+                        <h3>Atributos de Percepção</h3>
+                    </div>
+                    <span class="icon">▼</span>
+                </button>
+                <div class="category-content">
+                    <ul class="names-list">
+                        <li><span class="name-number">24</span> <span class="name-ar-inline">السميع</span> As-Sami' <span class="meaning">O que Tudo Ouve</span></li>
+                        <li><span class="name-number">25</span> <span class="name-ar-inline">البصير</span> Al-Basir <span class="meaning">O que Tudo Vê</span></li>
+                        <li><span class="name-number">26</span> <span class="name-ar-inline">الحكم</span> Al-Hakam <span class="meaning">O Juiz</span></li>
+                        <li><span class="name-number">55</span> <span class="name-ar-inline">الشهيد</span> Ash-Shahid <span class="meaning">A Testemunha</span></li>
+                        <li><span class="name-number">56</span> <span class="name-ar-inline">الحق</span> Al-Haqq <span class="meaning">A Verdade</span></li>
+                        <li><span class="name-number">57</span> <span class="name-ar-inline">الوكيل</span> Al-Wakil <span class="meaning">O Confiável</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Justiça -->
+            <div class="category-card teal" data-category="justica">
+                <button class="category-header" onclick="toggleCategory(8)">
+                    <div class="category-title-wrapper">
+                        <span class="category-icon"></span>
+                        <h3>Atributos de Justiça</h3>
+                    </div>
+                    <span class="icon">▼</span>
+                </button>
+                <div class="category-content">
+                    <ul class="names-list">
+                        <li><span class="name-number">27</span> <span class="name-ar-inline">العدل</span> Al-'Adl <span class="meaning">O Justo</span></li>
+                        <li><span class="name-number">28</span> <span class="name-ar-inline">اللطيف</span> Al-Latif <span class="meaning">O Sutil</span></li>
+                        <li><span class="name-number">58</span> <span class="name-ar-inline">القوي</span> Al-Qawiyy <span class="meaning">O Poderoso</span></li>
+                        <li><span class="name-number">59</span> <span class="name-ar-inline">المتين</span> Al-Matin <span class="meaning">O Inabalável</span></li>
+                        <li><span class="name-number">81</span> <span class="name-ar-inline">المنتقم</span> Al-Muntaqim <span class="meaning">O Vingador</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Grandeza -->
+            <div class="category-card cyan" data-category="grandeza">
+                <button class="category-header" onclick="toggleCategory(9)">
+                    <div class="category-title-wrapper">
+                        <span class="category-icon"></span>
+                        <h3>Atributos de Grandeza</h3>
+                    </div>
+                    <span class="icon">▼</span>
+                </button>
+                <div class="category-content">
+                    <ul class="names-list">
+                        <li><span class="name-number">36</span> <span class="name-ar-inline">العلي</span> Al-'Aliyy <span class="meaning">O Altíssimo</span></li>
+                        <li><span class="name-number">37</span> <span class="name-ar-inline">الكبير</span> Al-Kabir <span class="meaning">O Grande</span></li>
+                        <li><span class="name-number">38</span> <span class="name-ar-inline">الحفيظ</span> Al-Hafiz <span class="meaning">O Preservador</span></li>
+                        <li><span class="name-number">50</span> <span class="name-ar-inline">الجليل</span> Al-Jalil <span class="meaning">O Majestoso</span></li>
+                        <li><span class="name-number">62</span> <span class="name-ar-inline">الولي</span> Al-Wali <span class="meaning">O Governador</span></li>
+                        <li><span class="name-number">63</span> <span class="name-ar-inline">الحميد</span> Al-Hamid <span class="meaning">O Louvado</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Soberania -->
+            <div class="category-card gray" data-category="soberania">
+                <button class="category-header" onclick="toggleCategory(10)">
+                    <div class="category-title-wrapper">
+                        <span class="category-icon"></span>
+                        <h3>Atributos Finais de Soberania</h3>
+                    </div>
+                    <span class="icon">▼</span>
+                </button>
+                <div class="category-content">
+                    <ul class="names-list">
+                        <li><span class="name-number">89</span> <span class="name-ar-inline">المقدم</span> Al-Muqaddim <span class="meaning">O Expedidor</span></li>
+                        <li><span class="name-number">90</span> <span class="name-ar-inline">المؤخر</span> Al-Mu'akhkhir <span class="meaning">O Retardador</span></li>
+                        <li><span class="name-number">92</span> <span class="name-ar-inline">البديع</span> Al-Badi' <span class="meaning">O Incomparável</span></li>
+                        <li><span class="name-number">93</span> <span class="name-ar-inline">الباقي</span> Al-Baqi <span class="meaning">O Permanente</span></li>
+                        <li><span class="name-number">94</span> <span class="name-ar-inline">الوارث</span> Al-Warith <span class="meaning">O Herdeiro</span></li>
+                        <li><span class="name-number">95</span> <span class="name-ar-inline">الرشيد</span> Ar-Rashid <span class="meaning">O Guia Correto</span></li>
+                        <li><span class="name-number">96</span> <span class="name-ar-inline">الصبور</span> As-Sabur <span class="meaning">O Paciente</span></li>
+                        <li><span class="name-number">97</span> <span class="name-ar-inline">مالك الملك</span> Al-Malik al-Mulk <span class="meaning">O Dono da Soberania</span></li>
+                        <li><span class="name-number">98</span> <span class="name-ar-inline">ذو الجلال والإكرام</span> Dhul-Jalal wal-Ikram <span class="meaning">Possuidor de Majestade e Generosidade</span></li>
+                        <li<span class="name-number">99</span> <span class="name-ar-inline">الجامع</span> Al-Jami' <span class="meaning">O Reunidor</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Outros Atributos -->
+            <div class="category-card amber" data-category="outros">
+                <button class="category-header" onclick="toggleCategory(11)">
+                    <div class="category-title-wrapper">
+                        <span class="category-icon"></span>
+                        <h3>Outros Atributos Importantes</h3>
+                    </div>
+                    <span class="icon">▼</span>
+                </button>
+                <div class="category-content">
+                    <ul class="names-list">
+                        <li><span class="name-number">29</span> <span class="name-ar-inline">المقسط</span> Al-Muqsit <span class="meaning">O Equitativo</span></li>
+                        <li><span class="name-number">30</span> <span class="name-ar-inline">الجامع</span> Al-Jami' <span class="meaning">O Unificador</span></li>
+                        <li><span class="name-number">33</span> <span class="name-ar-inline">العظيم</span> Al-'Azim <span class="meaning">O Grandioso</span></li>
+                        <li><span class="name-number">41</span> <span class="name-ar-inline">الحي</span> Al-Hayy <span class="meaning">O Vivo</span></li>
+                        <li><span class="name-number">42</span> <span class="name-ar-inline">القيوم</span> Al-Qayyum <span class="meaning">O Autossuficiente</span></li>
+                        <li><span class="name-number">43</span> <span class="name-ar-inline">الواجد</span> Al-Wajid <span class="meaning">O que Encontra Tudo</span></li>
+                        <li><span class="name-number">44</span> <span class="name-ar-inline">الماجد</span> Al-Majid <span class="meaning">O Nobre</span></li>
+                        <li><span class="name-number">45</span> <span class="name-ar-inline">الواحد</span> Al-Wahid <span class="meaning">O Uno</span></li>
+                        <li><span class="name-number">46</span> <span class="name-ar-inline">الصمد</span> As-Samad <span class="meaning">O Absoluto</span></li>
+                        <li><span class="name-number">65</span> <span class="name-ar-inline">المحصي</span> Al-Muhsi <span class="meaning">O Contabilizador</span></li>
+                        <li><span class="name-number">68</span> <span class="name-ar-inline">الأول</span> Al-Awwal <span class="meaning">O Primeiro</span></li>
+                        <li><span class="name-number">70</span> <span class="name-ar-inline">المانع</span> Al-Mani' <span class="meaning">O Prevenir</span></li>
+                        <li><span class="name-number">71</span> <span class="name-ar-inline">الضار</span> Ad-Darr <span class="meaning">O Causador do Dano</span></li>
+                        <li><span class="name-number">72</span> <span class="name-ar-inline">النور</span> An-Nur <span class="meaning">A Luz</span></li>
+                        <li><span class="name-number">73</span> <span class="name-ar-inline">الهادي</span> Al-Hadi <span class="meaning">O Orientador</span></li>
+                        <li><span class="name-number">74</span> <span class="name-ar-inline">البديع</span> Al-Badi' <span class="meaning">O Criador sem precedentes</span></li>
+                        <li><span class="name-number">75</span> <span class="name-ar-inline">الوارث</span> Al-Warith <span class="meaning">O Supremo Herdeiro</span></li>
+                        <li><span class="name-number">76</span> <span class="name-ar-inline">الرشيد</span> Ar-Rashid <span class="meaning">O Retamente Guiador</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+
+        <!-- Rodapé -->
+        <footer class="footer">
+            <div class="footer-content">
+                <p class="footer-verse">بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ</p>
+                <p class="footer-translation">Em nome de Allah, o Compassivo, o Misericordioso</p>
+                <div class="footer-divider"></div>
+                <p class="footer-note">⛤Silentium Occultum⛤</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Botão de Voltar ao Topo -->
+    <button id="backToTop" class="back-to-top" onclick="scrollToTop()">
+        <span>↑</span>
+    </button>
+
+    <script src="script.js"></script>
+</body>
+</html>
